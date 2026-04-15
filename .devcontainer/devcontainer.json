@@ -1,0 +1,31 @@
+{
+	"name": "My Dev Environment",
+	// משתמשים באימג' מוכן של מיקרוסופט שכולל הכל (Node, Python, Git, Docker)
+	"image": "mcr.microsoft.com/devcontainers/universal:2",
+
+	// הגדרות עבור ה-VS Code בתוך ה-Codespace
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"github.copilot",              // התקנה אוטומטית של קופיילוט
+				"github.copilot-chat",         // הצ'אט של קופיילוט
+				"esbenp.prettier-vscode",      // מעצב קוד
+				"dbaeumer.vscode-eslint",      // בודק שגיאות
+				"eamodio.gitlens"              // כלי עזר מתקדם ל-Git
+			],
+			"settings": {
+				"editor.formatOnSave": true,   // עיצוב קוד אוטומטי בכל שמירה
+				"editor.defaultFormatter": "esbenp.prettier-vscode"
+			}
+		}
+	},
+
+	// פקודות שירוצו אוטומטית כשהקונטיינר נוצר (למשל התקנת ספריות)
+	// "postCreateCommand": "npm install",
+
+	// חשיפת פורטים (למשל אם השרת שלך רץ על 3000)
+	"forwardPorts": [3000],
+
+	// הרצת השרת כ-Root או כמשתמש רגיל
+	"remoteUser": "codespace"
+}
